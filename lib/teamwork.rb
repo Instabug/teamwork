@@ -4,14 +4,14 @@ require 'json'
 
 module Teamwork
 
-  VERSION = "1.0.7"
+  VERSION = "1.0.8"
 
   class API
 
     def initialize(project_name: nil, api_key: nil)
       @project_name = project_name
       @api_key = api_key
-      @api_conn = Faraday.new(url: "http://#{project_name}.teamworkpm.net/") do |c|
+      @api_conn = Faraday.new(url: "https://#{project_name}.teamwork.com/") do |c|
         c.request :multipart
         c.request :json
         c.request :url_encoded
