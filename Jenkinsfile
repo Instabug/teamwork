@@ -1,8 +1,6 @@
 @Library('utils') _
 
-// PRs only: SonarQube Analysis, in a pod of its own (podCI.sonar).
-if (env.CHANGE_ID) {
-  stage('SonarQube Analysis') {
-    podCI.sonar(sonarScanner: 'sonar', projectKey: 'Instabug_teamwork_AYtHdSxj7vrPPoHUPcJ3')
-  }
-}
+// GitLeaks on every build, SonarQube on PRs; see scanOnlyPipeline in
+// Instabug/infrastructure-shared-libraries. podCI.sonar without server: 'next' points at the
+// removed SonarQube server, so every PR's scan failed.
+ci(sonarKey: 'Instabug_teamwork_AYtHdSxj7vrPPoHUPcJ3')
