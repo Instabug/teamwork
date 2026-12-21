@@ -4,7 +4,7 @@ require 'json'
 
 module Teamwork
 
-  VERSION = "1.0.8"
+  VERSION = "1.0.9"
 
   class API
 
